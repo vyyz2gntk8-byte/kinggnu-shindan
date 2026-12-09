@@ -28,7 +28,7 @@ function loadPlayer(i){
  script.src='https://itunes.apple.com/search?'+new URLSearchParams({term:performer+' '+title,country:'JP',entity:'song',limit:'50',explicit:'No',callback});document.head.append(script);
 }
 // Configure only with a public Supabase publishable/anon key, never a service role key.
-const counterConfig={url:'',key:''};
+const counterConfig={url:'https://hdjaosafncomgtgexkqa.supabase.co',key:'sb_publishable_axGi9UOgj9ZeWkCIEZzZlw_jrwnpIFD'};
 async function counterCall(name){if(!counterConfig.url||!counterConfig.key)return null;const r=await fetch(counterConfig.url.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:counterConfig.key,'Content-Type':'application/json'},body:'{}',cache:'no-store'});if(!r.ok)throw Error('counter unavailable');const n=await r.json();return Number.isSafeInteger(n)&&n>=0?n:null;}
 async function refreshCount(){const el=document.getElementById('liveCount');if(!el)return;try{const n=await counterCall('diagnosis_total');if(n!==null&&el.isConnected){el.hidden=false;el.querySelector('strong').textContent=n.toLocaleString('ja-JP');}}catch(e){if(el.isConnected)el.querySelector('strong').textContent='—';}}
 function countCompletion(){counterCall('diagnosis_increment').catch(()=>{});}
